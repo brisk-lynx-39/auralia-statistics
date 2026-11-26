@@ -65,7 +65,7 @@ export function environment() {
     ${section('Air, land and waste', `<table class="data-table"><tbody>
       <tr><th>CO₂ emissions</th><td>34.5 million tonnes</td><td>4.1 tonnes per person</td></tr>
       <tr><th>Fine particles (PM2.5)</th><td>9.8 µg/m³</td><td>annual average, urban areas</td></tr>
-      <tr><th>Forest cover</th><td>41% of land</td><td>33,600 km²</td></tr>
+      <tr><th>Forest cover</th><td>41% of land</td><td>33,200 km²</td></tr>
       <tr><th>Protected areas</th><td>18% of land</td><td>national parks and reserves</td></tr>
       <tr><th>Household recycling</th><td>52%</td><td>of household waste by weight</td></tr>
       </tbody></table><p>Emissions are counted where the fuel is burned, following the national inventory method.</p>` + sourceNote('Emissions inventory; land use survey; waste statistics, 2025.'))}
