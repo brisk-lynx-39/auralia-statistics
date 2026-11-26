@@ -11,7 +11,7 @@ const CATEGORIES = [...new Set(INDICATORS.map((i) => i.cat))];
 function indicatorRows(list) {
   return list
     .map(
-      (i) => `<tr><td>${esc(i.name)}</td><td><strong>${esc(i.value)}</strong></td><td>${esc(i.year)}</td><td>${esc(i.unit)}</td><td>${esc(i.cat)}</td><td>${esc(i.source)}</td></tr>`,
+      (i) => `<tr><td>${esc(i.name)}</td><td><strong>${esc(i.value)}</strong></td><td>${esc(i.year)}</td><td class="hide-sm">${esc(i.unit)}</td><td>${esc(i.cat)}</td><td class="hide-sm">${esc(i.source)}</td></tr>`,
     )
     .join('');
 }
@@ -35,7 +35,7 @@ export function indicators(params) {
     <button type="submit">Search</button>
   </form>
   <p id="indicator-count">Showing ${filtered.length} of ${INDICATORS.length} indicators.</p>
-  <div class="table-scroll"><table class="data-table"><thead><tr><th>Indicator</th><th>Value</th><th>Year</th><th>Unit</th><th>Topic</th><th>Source</th></tr></thead><tbody id="indicator-rows">${indicatorRows(filtered)}</tbody></table></div>` + sourceNote('Auralia Statistical Yearbook 2025 and the surveys named in each row.'))}
+  <div class="table-scroll"><table class="data-table"><thead><tr><th>Indicator</th><th>Value</th><th>Year</th><th class="hide-sm">Unit</th><th>Topic</th><th class="hide-sm">Source</th></tr></thead><tbody id="indicator-rows">${indicatorRows(filtered)}</tbody></table></div>` + sourceNote('Auralia Statistical Yearbook 2025 and the surveys named in each row.'))}
   <p><a href="#/methodology">How these figures are compiled →</a></p>`;
 }
 

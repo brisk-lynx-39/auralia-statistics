@@ -38,7 +38,7 @@ export function home() {
   </div>
   <div class="stat-grid">${cards}</div>
   <div class="grid-2">
-    ${section('Population, 2015–2025', lineChart({ title: 'Population of Auralia, 2015 to 2025', years: SERIES.years, values: SERIES.population, unit: 'm' }) + '<p>Auralia gained 510,000 people in ten years — births and migration together outpacing deaths. <a href="#/population">Population in detail →</a></p>' + sourceNote('Population estimates, mid-year; Auralia Statistical Yearbook 2025.'))}
+    ${section('Population, 2015–2025', lineChart({ title: 'Population of Auralia, 2015 to 2025', years: SERIES.years, values: SERIES.population, unit: 'm', ymin: 'auto' }) + '<p>Auralia gained 510,000 people in ten years — births and migration together outpacing deaths. <a href="#/population">Population in detail →</a></p>' + sourceNote('Population estimates, mid-year; Auralia Statistical Yearbook 2025.'))}
     ${section('What the economy is made of', donutChart({ title: 'Shares of GDP by sector, 2025', items: SECTORS.map((s) => ({ label: s.name, value: s.gdpShare })) }) + '<p>Services are more than two-thirds of the economy; industry about a fifth. <a href="#/economy">Economy in detail →</a></p>' + sourceNote('National Accounts, 2025.'))}
   </div>
   ${section('Explore by topic', `<div class="topic-grid">${topics}</div>`)}

@@ -187,7 +187,7 @@ a.stat-card:hover { border-top-color: var(--amber); }
 .chart .chart-value { font-size: 13px; font-weight: 700; fill: var(--ink); }
 .chart .legend { font-size: 13px; fill: var(--ink); font-weight: 600; }
 .chart .donut-centre { font-size: 20px; font-weight: 800; fill: var(--teal-dark); }
-.chart .pyramid-label { font-size: 10.5px; fill: var(--ink); }
+.chart .pyramid-label { font-size: 11px; fill: var(--ink); paint-order: stroke; stroke: #fff; stroke-width: 3px; }
 
 /* Forms and controls */
 .filter-bar, .compare-form { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: end; margin-bottom: 12px; }
@@ -235,6 +235,7 @@ input:focus, select:focus, button:focus, a:focus { outline: 3px solid var(--ambe
   .card { padding: 16px; }
   nav a { font-size: 14px; padding: 5px 7px; }
   input[type="search"], select { min-width: 0; width: 100%; }
+  .hide-sm { display: none; }
 }
 @media (max-width: 420px) {
   .stat-grid { grid-template-columns: 1fr; }

@@ -8,7 +8,7 @@ import { pageHead, statCard, section, sourceNote } from './layout.js';
 import { esc, thousands, dollars, pct, oneDecimal } from './format.js';
 
 export function regionGdp(r) {
-  return (r.pop * r.gdppc) / 1000; // $bn
+  return (r.pop * r.gdppc) / 1e6; // $bn: pop is in thousands of people
 }
 
 export function regionDensity(r) {

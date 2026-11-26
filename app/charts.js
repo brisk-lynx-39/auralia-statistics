@@ -29,12 +29,14 @@ export function lineChart({ title, years, values, unit = '', color = '#0e6b6b', 
   const padB = 30;
   const max = niceMax(Math.max(...values) * 1.05);
   const min = ymin === 'auto' ? Math.min(...values) * 0.95 : ymin;
+  const fmtTick = (v) => (Number.isInteger(v) ? String(v) : v.toFixed(1));
   const x = (i) => padL + ((W - padL - padR) * i) / (years.length - 1);
   const y = (v) => padT + ((H - padT - padB) * (max - v)) / (max - min);
-  const grid = axisLabels(max, 4)
-    .map((v) => {
+  const grid = [0, 1, 2, 3, 4]
+    .map((i) => {
+      const v = min + ((max - min) * i) / 4;
       const gy = y(v);
-      return `<line x1="${padL}" y1="${gy}" x2="${W - padR}" y2="${gy}" class="grid"/><text x="${padL - 6}" y="${gy + 4}" class="axis" text-anchor="end">${v}${unit}</text>`;
+      return `<line x1="${padL}" y1="${gy}" x2="${W - padR}" y2="${gy}" class="grid"/><text x="${padL - 6}" y="${gy + 4}" class="axis" text-anchor="end">${fmtTick(v)}${unit}</text>`;
     })
     .join('');
   const labels = years
@@ -168,7 +170,7 @@ export function pyramidChart({ title, groups, men, women }) {
   const H = groups.length * rowH + 46;
   const mid = W / 2;
   const max = Math.max(...men, ...women) * 1.05;
-  const scale = (v) => (v / max) * (mid - 46);
+  const scale = (v) => (v / max) * (mid - 62);
   const rows = groups
     .map((g, i) => {
       const y = 24 + i * rowH;

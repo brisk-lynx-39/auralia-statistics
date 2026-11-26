@@ -99,6 +99,16 @@ function render() {
 
   document.title = title;
   app.innerHTML = html;
+  // Wide tables scroll sideways inside their card instead of widening the
+  // page on a phone.
+  app.querySelectorAll('table.data-table').forEach((t) => {
+    if (!t.parentElement.classList.contains('table-scroll')) {
+      const wrap = document.createElement('div');
+      wrap.className = 'table-scroll';
+      t.replaceWith(wrap);
+      wrap.appendChild(t);
+    }
+  });
   if (bind) bind();
   document.querySelectorAll('nav a').forEach((a) => {
     const href = a.getAttribute('href') || '';
