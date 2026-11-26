@@ -3,35 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Official statistics for Auralia: population, economy, regions, health, education and environment, with every figure sourced.">
-<title>Auralia Statistics — Statistics for Auralia</title>
+<meta name="description" content="Auralia Statistics — population, economy, regions, health, education and environment for the fictional country of Auralia, from its National Statistics Office.">
+<title>Auralia Statistics — National Statistics Office of Auralia</title>
 <link rel="stylesheet" href="style.css">
 <script type="module" src="main.js"></script>
 </head>
 <body>
-<header class="site-header">
-  <div class="header-inner">
-    <a class="brand" href="#/"><span class="brand-mark" aria-hidden="true">A</span><span class="brand-text">Auralia <strong>Statistics</strong></span></a>
-    <nav aria-label="Sections">
-      <a href="#/">Home</a>
-      <a href="#/population">Population</a>
-      <a href="#/economy">Economy</a>
-      <a href="#/regions">Regions</a>
-      <a href="#/health">Health</a>
-      <a href="#/education">Education</a>
-      <a href="#/environment">Environment</a>
-      <a href="#/indicators">Find a figure</a>
-      <a href="#/compare">Compare</a>
-      <a href="#/methodology">About &amp; methods</a>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="brand" href="#/">Auralia Statistics<small>National Statistics Office of Auralia</small></a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#/" data-nav="">Home</a>
+      <a href="#/population" data-nav="population">Population</a>
+      <a href="#/economy" data-nav="economy">Economy</a>
+      <a href="#/regions" data-nav="regions">Regions</a>
+      <a href="#/society" data-nav="society">Society</a>
+      <a href="#/indicators" data-nav="indicators">Find a figure</a>
+      <a href="#/releases" data-nav="releases">Releases</a>
+      <a href="#/methodology" data-nav="methodology">About &amp; methods</a>
     </nav>
   </div>
 </header>
-<main id="app"></main>
-<footer class="site-footer">
-  <div class="footer-inner">
-    <p><strong>Auralia Statistics Office</strong> · Port Meridian · Figures for the fictional country of Auralia are an illustrative dataset, compiled to be internally consistent; they are not the official statistics of any real country.</p>
-    <p><a href="#/releases">Release calendar</a> · <a href="#/methodology">About &amp; methods</a> · <a href="#/indicators">Find a figure</a> · <a href="#/">Home</a></p>
-  </div>
+<main id="app" aria-live="polite"></main>
+<footer>
+  <p><strong>Auralia Statistics</strong> — the statistics site of the fictional country of Auralia. All figures are illustrative, drawn from one consistent dataset, and labelled with their source and reference year.</p>
+  <p>Published by the National Statistics Office of Auralia · Last updated 26 November 2026 · Works entirely offline: this site makes no network requests.</p>
 </footer>
 </body>
 </html>

@@ -1,60 +1,82 @@
-// Home page and the releases page: the front door of the site, with the six
-// headline figures, the population trend, the shape of the economy, the
-// latest releases and a way into every topic.
+// Home page: the figures a visitor comes for at a glance, the population
+// trend, the shape of the economy, the latest releases, and a way into
+// every topic and every region.
 
-import { KEY, SERIES, SECTORS, REGIONS, RELEASES } from './data.js';
-import { lineChart, donutChart } from './charts.js';
-import { pageHead, statCard, section, sourceNote } from './layout.js';
-import { esc, thousands } from './format.js';
+import { HEADLINE, YEARS, POPULATION_SERIES, SECTORS, RELEASES, REGIONS, gdpPerPersonAt } from "./data.js";
+import { crowns, crownsBillion, millions, percent, thousands, esc } from "./format.js";
+import { lineChart, donutChart } from "./charts.js";
 
-const TOPICS = [
-  { href: '#/population', title: 'Population', text: 'How many of us there are, how old we are, and where we live.' },
-  { href: '#/economy', title: 'Economy', text: 'GDP, prices, jobs and trade — what Auralia makes and earns.' },
-  { href: '#/regions', title: 'Regions', text: 'All eight regions compared, and a page for each one.' },
-  { href: '#/health', title: 'Health', text: 'How long we live, what we die of, and what health care costs.' },
-  { href: '#/education', title: 'Education', text: 'Schooling, literacy and degrees, from age 5 to 64.' },
-  { href: '#/environment', title: 'Environment', text: 'Emissions, energy, forests and the air we breathe.' },
-  { href: '#/indicators', title: 'Find a figure', text: 'Search every headline indicator by name or topic.' },
-  { href: '#/compare', title: 'Compare regions', text: 'Put any two regions side by side.' },
-];
-
-export function home() {
-  const cards = KEY.map((k) => statCard(k.label, k.value, k.note, k.page)).join('');
-  const topics = TOPICS.map(
-    (t) => `<a class="topic-card" href="${t.href}"><span class="topic-title">${esc(t.title)}</span><span class="topic-text">${esc(t.text)}</span><span class="topic-more">Explore →</span></a>`,
-  ).join('');
-  const releases = RELEASES.slice(0, 4)
-    .map((r) => `<li><span class="release-date">${r.date}</span><a href="#/releases">${esc(r.title)}</a><span class="badge">${r.status}</span></li>`)
-    .join('');
-  const chips = REGIONS.map((r) => `<a class="chip" href="#/region/${r.slug}">${esc(r.name)}</a>`).join('');
-  return `
-  <div class="hero">
-    <p class="eyebrow">Auralia Statistics Office · Official statistics for Auralia</p>
-    <h1>Statistics for Auralia</h1>
-    <p class="lede">The numbers behind the country: 8.42 million people, eight regions, one
-    economy. Every figure on this site comes from the Auralia Statistical
-    Yearbook 2025 and the surveys behind it, and every page says where its
-    figures came from.</p>
-  </div>
-  <div class="stat-grid">${cards}</div>
-  <div class="grid-2">
-    ${section('Population, 2015–2025', lineChart({ title: 'Population of Auralia, 2015 to 2025', years: SERIES.years, values: SERIES.population, unit: 'm', ymin: 'auto' }) + '<p>Auralia gained 510,000 people in ten years — births and migration together outpacing deaths. <a href="#/population">Population in detail →</a></p>' + sourceNote('Population estimates, mid-year; Auralia Statistical Yearbook 2025.'))}
-    ${section('What the economy is made of', donutChart({ title: 'Shares of GDP by sector, 2025', items: SECTORS.map((s) => ({ label: s.name, value: s.gdpShare })) }) + '<p>Services are more than two-thirds of the economy; industry about a fifth. <a href="#/economy">Economy in detail →</a></p>' + sourceNote('National Accounts, 2025.'))}
-  </div>
-  ${section('Explore by topic', `<div class="topic-grid">${topics}</div>`)}
-  ${section('Latest releases', `<ul class="release-list">${releases}</ul><p><a href="#/releases">All releases and the release calendar →</a></p>`)}
-  ${section('The eight regions', `<p class="chips">${chips}</p><p>Meridian Capital holds a quarter of the country; the Far Isles, one in sixteen. <a href="#/regions">Compare all regions →</a></p>`)}
-  <p class="fineprint">Figures on this site are an illustrative dataset for a fictional
-  country, compiled to be internally consistent. They are not the official
-  statistics of any real country. See <a href="#/methodology">About &amp; methods</a>.</p>`;
+function kpi(value, label, change) {
+  return `<div class="kpi"><div class="value">${value}</div><div class="label">${label}</div><div class="change">${change}</div></div>`;
 }
 
-export function releases() {
-  const rows = RELEASES.map(
-    (r) => `<tr><td>${r.date}</td><td>${esc(r.title)}</td><td><span class="badge">${r.status}</span></td></tr>`,
-  ).join('');
+function regionChips() {
+  return REGIONS.map((r) => `<a class="chip" href="#/region/${r.slug}">${esc(r.name)}</a>`).join("");
+}
+
+function latestReleases() {
+  return RELEASES.slice(0, 4)
+    .map((r) => `<li><time>${esc(r.date)}</time> — <span class="title">${esc(r.title)}</span><br><span class="small">${esc(r.note)}</span></li>`)
+    .join("");
+}
+
+export function renderHome() {
   return `
-  ${pageHead('Releases', 'When each set of figures comes out. Published releases are the latest numbers on this site; upcoming ones are on the calendar.')}
-  ${section('Release calendar', `<table class="data-table"><thead><tr><th>Date</th><th>Release</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table>` + sourceNote('Release calendar, Auralia Statistics Office, November 2026.'))}
-  <p><a href="#/">← Back to the home page</a></p>`;
+<h1>Auralia in figures</h1>
+<p class="lede">Population, economy, regions, health, education and environment for the
+country of Auralia — the official figures, explained in plain language, with
+every number traced to its source and year.</p>
+
+<section aria-label="Headline figures">
+<div class="kpis">
+${kpi(millions(HEADLINE.population), "People, mid-2026", "+" + percent(HEADLINE.populationGrowth) + " on 2025")}
+${kpi(crownsBillion(HEADLINE.gdpBillion), "Economy (GDP), 2026", "+" + percent(HEADLINE.realGrowth) + " real growth")}
+${kpi(crowns(HEADLINE.gdpPerPerson), "GDP per person, 2026", crowns(gdpPerPersonAt(8)) + " in 2025")}
+${kpi(percent(HEADLINE.unemployment), "Unemployment, 2026", "Down from 4.7% in 2025")}
+${kpi(percent(HEADLINE.inflation), "Inflation (CPI), 2026", "Down from 2.2% in 2025")}
+${kpi(HEADLINE.lifeExpectancy.toFixed(1) + " years", "Life expectancy at birth", "79.2 for men, 83.7 for women")}
+</div>
+</section>
+
+<div class="grid2">
+<section class="card">
+<h3>Ten years of population</h3>
+<figure class="chart">${lineChart({ years: YEARS, values: POPULATION_SERIES, unit: "million", label: "Population of Auralia, 2017 to 2026, millions", decimals: 2 })}
+<figcaption>Mid-year population, millions. Source: Population estimates, 2026.</figcaption></figure>
+<p>Auralia grew by ${thousands(HEADLINE.population - 12400000)} people in the year to mid-2026:
+${thousands(34200)} more births than deaths and ${thousands(45800)} net migrants.
+<a href="#/population">Population in full →</a></p>
+</section>
+
+<section class="card">
+<h3>The shape of the economy</h3>
+${donutChart({ items: SECTORS.map((s) => ({ name: s.name, value: s.share })), label: "Shares of GDP by sector, 2026", centerTop: "AC 486.2bn", centerBottom: "GDP, 2026" })}
+<p>Services earn nearly three-quarters of national income, while manufacturing
+still employs one worker in seven. <a href="#/economy">Economy in full →</a></p>
+</section>
+</div>
+
+<h2>Explore by topic</h2>
+<ul class="topic-list">
+<li><a href="#/population">Population</a> — who we are, how we age, where we live</li>
+<li><a href="#/economy">Economy</a> — output, prices, jobs and trade</li>
+<li><a href="#/regions">Regions</a> — all eight regions, side by side</li>
+<li><a href="#/society">Society</a> — health, education and environment</li>
+<li><a href="#/indicators">Find a figure</a> — every headline indicator, searchable</li>
+<li><a href="#/releases">Latest releases</a> — what was published, and when</li>
+</ul>
+
+<h2>Regions of Auralia</h2>
+<p>Eight regions, from the capital to the Far Isles. Pick one to see its own page.</p>
+<div class="chips">${regionChips()}</div>
+
+<h2>Latest releases</h2>
+<ul class="releases">${latestReleases()}</ul>
+<p><a href="#/releases">All releases →</a></p>
+
+<p class="note"><strong>About these figures.</strong> Auralia is a fictional country and
+every figure here is illustrative — invented to be internally consistent, so a
+region's numbers add up to the national total. Each page says where its figures
+come from; see <a href="#/methodology">About &amp; methods</a> for the full story.</p>
+`;
 }
